@@ -7,6 +7,7 @@ interface PreviewPeriodProps extends SVGAttributes<SVGElement> {
   matrixSize?: number;
   width: number;
   scale: number;
+  isPm?: boolean;
 }
 
 const gap = 3;
@@ -17,6 +18,7 @@ export const PreviewPeriod: FC<PreviewPeriodProps> = ({
   width: widthParam,
   matrixSize = 4,
   scale = 1,
+  isPm = false,
   ...props
 }) => {
   const [segmentSize, widthOffset, heightOffset] = useMemo(() => {
@@ -32,7 +34,7 @@ export const PreviewPeriod: FC<PreviewPeriodProps> = ({
   return (
     <g {...props} transform={`translate(${widthOffset} ${heightOffset})`}>
       <Dot5x5Segment
-        letter="P"
+        letter={isPm ? "P" : "A"}
         activeClassName="period-active"
         matrixSize={matrixSize}
       />

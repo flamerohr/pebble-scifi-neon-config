@@ -5,11 +5,12 @@ import Button from "#components/button/button";
 import type { ConfigFormValues } from "./config-form.types";
 import { defaultConfig } from "./helpers/default-config";
 import Select from "#components/form/select/select";
-import { getBorderTypeList } from "./helpers/border-type-list";
+import { borderTypeList } from "./helpers/border-type-list";
+import { digitTypeList } from "./helpers/digit-type-list";
 import WatchPreview from "#components/watch-preview/watch-preview";
+import Checkbox from "#components/form/checkbox/checkbox";
 
 import s from "./config-form.module.scss";
-import Checkbox from "#components/form/checkbox/checkbox";
 
 export const ConfigForm: FC<{
   defaultValues: ConfigFormValues;
@@ -39,11 +40,6 @@ export const ConfigForm: FC<{
   } = formMethods;
 
   const themeList = useMemo(() => getThemeList(bw), [getThemeList, bw]);
-
-  const borderTypeList = useMemo(
-    () => getBorderTypeList(),
-    [getBorderTypeList],
-  );
 
   const updateTime12h: ChangeEventHandler<HTMLInputElement> = useCallback((e) => {
     setTime12h(e.currentTarget.checked);
@@ -147,6 +143,7 @@ export const ConfigForm: FC<{
             {...register("BorderType")}
             label="Border type"
           />
+          <Select options={digitTypeList} {...register('DigitType')} label="Time style" />
         </div>
       </form>
       <footer className={s.footer}>

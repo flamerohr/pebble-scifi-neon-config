@@ -1,10 +1,14 @@
 import { useMemo, type FC, type SVGAttributes } from "react";
+import { digitTypeTallOne } from "./helpers/segment-digit-type-tall";
+import { digitTypeBiasedOne } from "./helpers/segment-digit-type-biased";
+import { digitTypeBaseOne } from "./helpers/segment-digit-type-base";
 
 interface TwoSegmentOneProps extends SVGAttributes<SVGElement> {
   digit: number;
+  digitType?: string;
 }
 
-export const TwoSegmentOne: FC<TwoSegmentOneProps> = ({ digit, ...props }) => {
+export const TwoSegmentOne: FC<TwoSegmentOneProps> = ({ digit, digitType, ...props }) => {
   const segments = useMemo(() => {
     switch (digit) {
       case 0:
@@ -16,40 +20,28 @@ export const TwoSegmentOne: FC<TwoSegmentOneProps> = ({ digit, ...props }) => {
     }
   }, [digit]);
 
+  const paths = useMemo(() => {
+    switch (digitType) {
+      case "1":
+        return digitTypeTallOne;
+      case "2":
+        return digitTypeBiasedOne;
+      default:
+        return digitTypeBaseOne;
+    }
+  }, [digitType])
+
   if (segments.length !== 2) {
     return null;
   }
   return (
     <g {...props}>
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        className={!!segments[0] ? "time-active" : "inactive"}
-        d={`
-      M 0.75  1.25
-      L 1.25  1.75
-      L 1.25  3.75
-      L 0.75  4.25
-      L 0.25  3.75
-      L 0.25  1.75
-      L 0.75  1.25
-      `}
-      />
-
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        className={!!segments[1] ? "time-active" : "inactive"}
-        d={`
-      M 0.75  4.75
-      L 1.25  5.25
-      L 1.25  7.25
-      L 0.75  7.75
-      L 0.25  7.25
-      L 0.25  5.25
-      L 0.75  4.75
-      `}
-      />
+      {segments.map((segment, index) =>
+        <path
+          key={`segment-${index}`}
+          className={!!segment ? "time-active" : "inactive"}
+          d={paths[index]}
+        />)}
     </g>
   );
 };

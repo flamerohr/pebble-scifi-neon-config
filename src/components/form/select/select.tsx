@@ -4,9 +4,14 @@ import { useMemo, type FC, type HTMLAttributes } from "react";
 import s from "./select.module.scss";
 import fs from "../form.module.scss";
 
+export interface SelectOption {
+  label: string;
+  value: any;
+}
+
 interface SelectProps extends HTMLAttributes<HTMLSelectElement> {
   label?: string;
-  options: { label: string; value: any }[];
+  options: SelectOption[];
   name: string;
 }
 

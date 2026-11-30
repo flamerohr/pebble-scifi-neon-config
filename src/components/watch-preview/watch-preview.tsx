@@ -120,6 +120,7 @@ export const WatchPreview: FC<WatchPreviewProps> = ({
           width={width}
           heightOffset={timeOffset}
           matrixSize={matrixSize}
+          digitType={config.DigitType}
         />
       </svg>
     </div>

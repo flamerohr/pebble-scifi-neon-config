@@ -1,9 +1,6 @@
-export interface BorderTypeOption {
-  value: number;
-  label: string;
-}
+import type { SelectOption } from "#components/form/select/select";
 
-export const getBorderTypeList = (): BorderTypeOption[] => [
+export const borderTypeList: SelectOption[] = [
   {
     value: 1,
     label: "Default",
