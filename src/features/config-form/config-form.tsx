@@ -71,6 +71,16 @@ export const ConfigForm: FC<{
         }
         value = String(borderType.value);
       }
+      if (name === "DigitType") {
+        const digitType = digitTypeList.find(
+          ({ value: digitTypeId }) => digitTypeId === Number(value),
+        );
+        console.log(name, digitType)
+        if (!digitType) {
+          return;
+        }
+        value = String(digitType.value);
+      }
       setValue(name, value);
     });
   }, [themeList]);
