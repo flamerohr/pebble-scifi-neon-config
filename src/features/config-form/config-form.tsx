@@ -81,6 +81,7 @@ export const ConfigForm: FC<{
         const params = {
           Theme: values.Theme && Number(values.Theme),
           BorderType: values.BorderType && Number(values.BorderType),
+          DigitType: values.DigitType && Number(values.DigitType),
         };
         const data = JSON.stringify(params);
         console.log("Submitting values: ", data);
